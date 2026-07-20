@@ -1,0 +1,27 @@
+import java.util.*;
+public class Main {
+    public static int Shiva(String s) {
+        Stack<Integer> stk = new Stack<>();
+        stk.push(-1);
+        int maxLength = 0;
+     for(int i = 0; i < s.length(); i++) {
+       if (s.charAt(i) == '(') {
+                stk.push(i);
+            } else {
+                stk.pop();
+
+                if (stk.isEmpty()) {
+                    stk.push(i);
+                } else {
+                    maxLength = Math.max(maxLength, i - stk.peek());
+                }
+            }
+        }
+ return maxLength;
+    }
+public static void main(String[] shiva) {
+        Scanner sc = new Scanner(System.in);
+String s = sc.nextLine();
+  System.out.println(Shiva(s));
+    }
+}
